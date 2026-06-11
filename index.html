@@ -1,11 +1,760 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>سایت شخصی مسیحا</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسیر من | سنگ‌نوردی، فرانسه، برنامه‌نویسی</title>
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-soft: #111827;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-2: #38bdf8;
+      --accent-3: #a78bfa;
+      --green: #22c55e;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.20), transparent 28%),
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 30%),
+        linear-gradient(180deg, #080b12 0%, #111827 55%, #05070b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 11, 18, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+      padding: 72px 0;
+    }
+
+    .badge {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 74px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #bae6fd 42%, #fed7aa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #111827;
+      box-shadow: 0 18px 40px rgba(249, 115, 22, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 55px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-secondary {
+      border-color: var(--card-border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-3px);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 600px;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .visual-card {
+      position: relative;
+      min-height: 580px;
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03)),
+        radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.35), transparent 32%),
+        radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.30), transparent 36%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .portrait {
+      position: absolute;
+      inset: 0;
+      background-image: url("hero-ai.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.95;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 36px;
+    }
+
+    .portrait-fallback .circle {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 78px;
+      background:
+        radial-gradient(circle at 30% 20%, #fef3c7, #fb923c 38%, #0f172a 72%);
+      box-shadow: 0 30px 90px rgba(249, 115, 22, 0.34);
+      margin-bottom: 24px;
+    }
+
+    .portrait-fallback h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .portrait-fallback p {
+      max-width: 360px;
+      margin: 0 auto;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .floating-panel {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .floating-panel h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .floating-panel p {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head span {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.25;
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .goal-card {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .goal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: rgba(255, 255, 255, 0.09);
+      margin-bottom: 18px;
+    }
+
+    .goal-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .goal-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .progress-row {
+      margin-top: 16px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .timeline {
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 6px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .update-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    label {
+      display: block;
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    textarea,
+    input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: none;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .last-update {
+      color: var(--muted);
+      margin-top: 14px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 44px;
+      }
+
+      .visual-card {
+        min-height: 460px;
+      }
+
+      .grid,
+      .update-box {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>سلام، من مسیحا هستم 👋</h1>
-    <p>این اولین سایت شخصی من با GitHub Pages است.</p>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#">
+        <span class="logo-mark">🧗</span>
+        <span>مسیر مسیحا</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#goals">محورها</a>
+        <a href="#timeline">نقشه مسیر</a>
+        <a href="#daily">آپدیت روزانه</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <div class="badge">در مسیر رشد، هدف، تمرین و آینده</div>
+
+        <h1>
+          من مسیحا هستم؛
+          <span class="gradient-text">در مسیر المپیک، فرانسه و برنامه‌نویسی.</span>
+        </h1>
+
+        <p>
+          این سایت، صفحه‌ی شخصی من برای ثبت مسیر پیشرفت است؛ جایی برای نشان دادن اینکه
+          امروز کجای راهم، روی چه چیزهایی کار می‌کنم، و قدم بعدی من چیست.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#goals">ورود به مسیر من</a>
+          <a class="btn btn-secondary" href="#daily">ثبت آپدیت امروز</a>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong>۳</strong>
+            <span>محور اصلی زندگی</span>
+          </div>
+          <div class="mini-stat">
+            <strong>هر روز</strong>
+            <span>یک قدم جلوتر</span>
+          </div>
+          <div class="mini-stat">
+            <strong>هدف</strong>
+            <span>المپیک، فرانسه، آینده</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-card">
+        <div class="portrait"></div>
+
+        <div class="portrait-fallback">
+          <div>
+            <div class="circle">🧗‍♂️</div>
+            <h2>AI Hero Portrait</h2>
+            <p>
+              اینجا عکس AI جذاب تو قرار می‌گیرد. یک تصویر با نام
+              <b>hero-ai.png</b>
+              کنار فایل index.html بگذار.
+            </p>
+          </div>
+        </div>
+
+        <div class="floating-panel">
+          <h3>Mission Status</h3>
+          <p>
+            سنگ‌نوردی برای المپیک، فرانسه برای مهاجرت، برنامه‌نویسی برای ساختن آینده.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="goals">
+      <div class="section-head">
+        <span>سه محور اصلی</span>
+        <h2>چیزهایی که الان برای من بولد هستند</h2>
+      </div>
+
+      <div class="grid">
+        <article class="goal-card">
+          <div class="goal-icon">🧗</div>
+          <h3>سنگ‌نوردی</h3>
+          <p>
+            تمرین، پیشرفت، قدرت بدنی، تکنیک و حرکت به سمت سطح حرفه‌ای.
+          </p>
+
+          <div class="progress-row">
+            <div class="progress-info">
+              <span>پیشرفت فعلی</span>
+              <span>25%</span>
+            </div>
+            <div class="bar">
+              <div class="fill" style="width: 25%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="goal-card">
+          <div class="goal-icon">🇫🇷</div>
+          <h3>زبان فرانسه</h3>
+          <p>
+            یادگیری زبان برای مهاجرت، ارتباط بهتر و ساختن آینده در فرانسه.
+          </p>
+
+          <div class="progress-row">
+            <div class="progress-info">
+              <span>پیشرفت فعلی</span>
+              <span>15%</span>
+            </div>
+            <div class="bar">
+              <div class="fill" style="width: 15%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="goal-card">
+          <div class="goal-icon">💻</div>
+          <h3>برنامه‌نویسی</h3>
+          <p>
+            یادگیری کدنویسی، ساخت پروژه، کار با GitHub و حرفه‌ای‌تر شدن.
+          </p>
+
+          <div class="progress-row">
+            <div class="progress-info">
+              <span>پیشرفت فعلی</span>
+              <span>20%</span>
+            </div>
+            <div class="bar">
+              <div class="fill" style="width: 20%;"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="timeline">
+      <div class="section-head">
+        <span>نقشه مسیر</span>
+        <h2>من الان کجای راه هستم؟</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">مرحله ۱</div>
+          <div class="timeline-content">
+            <h3>شروع ساخت هویت شخصی</h3>
+            <p>
+              ساخت سایت، مشخص کردن هدف‌ها و تبدیل مسیر رشد به یک سیستم قابل مشاهده.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">مرحله ۲</div>
+          <div class="timeline-content">
+            <h3>تمرین منظم و ثبت پیشرفت</h3>
+            <p>
+              ثبت تمرین‌های سنگ‌نوردی، مطالعه فرانسه و ساعت‌های برنامه‌نویسی.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">مرحله ۳</div>
+          <div class="timeline-content">
+            <h3>ساخت مسیر جدی‌تر</h3>
+            <p>
+              اضافه کردن پروژه‌ها، عکس‌ها، مسابقات، سطح زبان و گزارش‌های واقعی.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="daily">
+      <div class="section-head">
+        <span>آپدیت روزانه</span>
+        <h2>امروز چه کاری انجام دادم؟</h2>
+      </div>
+
+      <div class="update-box">
+        <div class="panel">
+          <label for="today">آپدیت امروز</label>
+          <textarea id="today" placeholder="مثلاً: امروز ۱ ساعت فرانسه خواندم، ۳۰ دقیقه تمرین قدرتی داشتم و کمی HTML تمرین کردم."></textarea>
+
+          <label for="mood">وضعیت امروز</label>
+          <input id="mood" type="text" placeholder="مثلاً: پرانرژی، خسته ولی ثابت‌قدم، عالی..." />
+
+          <button class="btn btn-primary" onclick="saveUpdate()">ذخیره روی همین مرورگر</button>
+        </div>
+
+        <div class="panel">
+          <h3>آخرین آپدیت ثبت‌شده</h3>
+          <p class="last-update" id="lastUpdate">
+            هنوز چیزی ثبت نشده است.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ساخته‌شده برای مسیر شخصی مسیحا — سنگ‌نوردی، فرانسه و برنامه‌نویسی
+  </footer>
+
+  <script>
+    const todayInput = document.getElementById("today");
+    const moodInput = document.getElementById("mood");
+    const lastUpdate = document.getElementById("lastUpdate");
+
+    function getTodayDate() {
+      const date = new Date();
+      return date.toLocaleDateString("fa-IR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function saveUpdate() {
+      const text = todayInput.value.trim();
+      const mood = moodInput.value.trim();
+
+      if (!text) {
+        alert("اول آپدیت امروزت را بنویس.");
+        return;
+      }
+
+      const update = {
+        date: getTodayDate(),
+        text: text,
+        mood: mood || "ثبت نشده"
+      };
+
+      localStorage.setItem("masihaDailyUpdate", JSON.stringify(update));
+      renderUpdate();
+
+      todayInput.value = "";
+      moodInput.value = "";
+    }
+
+    function renderUpdate() {
+      const saved = localStorage.getItem("masihaDailyUpdate");
+
+      if (!saved) return;
+
+      const update = JSON.parse(saved);
+
+      lastUpdate.textContent =
+        "تاریخ: " + update.date + "\n\n" +
+        "آپدیت: " + update.text + "\n\n" +
+        "وضعیت: " + update.mood;
+    }
+
+    renderUpdate();
+  </script>
 </body>
 </html>
